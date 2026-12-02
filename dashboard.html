@@ -1,1 +1,165 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA | Super Admin Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#1c2940}
+header{background:#142746;color:white;padding:18px 22px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold;letter-spacing:2px;color:#67c4ff}
+.user{font-size:13px}
+.layout{display:flex;min-height:calc(100vh - 65px)}
+aside{width:240px;background:#172b49;color:white;padding:22px 12px}
+aside h3{padding:0 12px;color:#9eb8d7}
+nav button{width:100%;display:block;text-align:right;background:transparent;color:#dce8f8;border:0;padding:14px 12px;border-radius:8px;margin:4px 0;font-size:15px;cursor:pointer}
+nav button:hover,nav button.active{background:#245080;color:white}
+main{flex:1;padding:25px;min-width:0}
+.welcome{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:25px;margin:5px 0}
+.muted{color:#718096;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin:25px 0}
+.card{background:white;padding:20px;border-radius:13px;box-shadow:0 3px 15px #1a35500c;border:1px solid #e8edf5}
+.stat-title{color:#718096;font-size:14px}
+.number{font-size:30px;font-weight:bold;margin:13px 0;color:#1a4779}
+.icon{font-size:25px}
+.panel{background:white;padding:22px;border-radius:13px;border:1px solid #e8edf5;margin-bottom:20px}
+.panel h2{font-size:18px;margin-top:0}
+table{width:100%;border-collapse:collapse;min-width:480px}
+th,td{text-align:right;padding:14px;border-bottom:1px solid #edf0f5;font-size:14px}
+th{color:#68778d;background:#f8fafc}
+.table-wrap{overflow-x:auto}
+.status{background:#e5f7ec;color:#21834a;padding:5px 10px;border-radius:20px;font-size:12px}
+.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.action{padding:17px;border:1px solid #e4eaf2;background:#f8fbff;border-radius:10px;text-align:center;cursor:pointer;color:#244a74;font-weight:bold}
+.action:hover{background:#e9f4ff}
+footer{text-align:center;color:#8a96a8;padding:20px;font-size:12px}
+#sectionTitle{margin-bottom:20px}
+.menu-toggle{display:none;background:#294e78;color:white;border:0;padding:9px 13px;border-radius:7px}
+@media(max-width:700px){
+ .layout{display:block}
+ aside{display:none;width:100%}
+ aside.open{display:block}
+ main{padding:16px}
+ .menu-toggle{display:block}
+ .user{font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">NEXORA</div>
+ <div class="user">👤 Super Admin | مدیر اصلی</div>
+</header>
+
+<div class="layout">
+<aside id="sidebar">
+ <h3>مدیریت سیستم</h3>
+ <nav>
+  <button class="active" onclick="showSection('dashboard',this)">🏠 داشبورد اصلی</button>
+  <button onclick="showSection('companies',this)">🏢 مدیریت شرکت‌ها</button>
+  <button onclick="showSection('employees',this)">👨‍💼 کارمندان</button>
+  <button onclick="showSection('departments',this)">🏬 دپارتمان‌ها</button>
+  <button onclick="showSection('attendance',this)">📅 حاضری و رخصتی</button>
+  <button onclick="showSection('salary',this)">💰 معاشات</button>
+  <button onclick="showSection('documents',this)">📁 اسناد و مدارک</button>
+  <button onclick="showSection('reports',this)">📊 گزارش‌ها</button>
+  <button onclick="showSection('users',this)">🔐 کاربران و صلاحیت‌ها</button>
+  <button onclick="showSection('settings',this)">⚙️ تنظیمات</button>
+ </nav>
+</aside>
+
+<main>
+ <div class="welcome">
+  <div>
+   <h1 id="sectionTitle">داشبورد مدیر اصلی</h1>
+   <p class="muted">به سیستم مدیریت NEXORA خوش آمدید.</p>
+  </div>
+  <button class="menu-toggle" onclick="toggleMenu()">☰ منو</button>
+ </div>
+
+ <section id="dashboard">
+  <div class="stats">
+   <div class="card"><div class="icon">🏢</div><div class="stat-title">شرکت‌های ثبت‌شده</div><div class="number">12</div></div>
+   <div class="card"><div class="icon">👨‍💼</div><div class="stat-title">مجموع کارمندان</div><div class="number">248</div></div>
+   <div class="card"><div class="icon">🏬</div><div class="stat-title">دپارتمان‌ها</div><div class="number">18</div></div>
+   <div class="card"><div class="icon">📅</div><div class="stat-title">حاضری امروز</div><div class="number">92%</div></div>
+  </div>
+
+  <div class="panel">
+   <h2>دسترسی سریع</h2>
+   <div class="actions">
+    <div class="action" onclick="showSection('companies')">🏢<br>شرکت جدید</div>
+    <div class="action" onclick="showSection('employees')">👤<br>کارمند جدید</div>
+    <div class="action" onclick="showSection('attendance')">📅<br>حاضری</div>
+    <div class="action" onclick="showSection('reports')">📊<br>گزارش‌ها</div>
+   </div>
+  </div>
+
+  <div class="panel">
+   <h2>آخرین فعالیت‌ها</h2>
+   <div class="table-wrap">
+   <table>
+    <tr><th>فعالیت</th><th>بخش</th><th>وضعیت</th></tr>
+    <tr><td>ثبت شرکت نمونه</td><td>شرکت‌ها</td><td><span class="status">تکمیل‌شده</span></td></tr>
+    <tr><td>ثبت کارمند نمونه</td><td>منابع بشری</td><td><span class="status">تکمیل‌شده</span></td></tr>
+    <tr><td>تهیه گزارش ماهانه</td><td>گزارش‌ها</td><td><span class="status">تکمیل‌شده</span></td></tr>
+   </table>
+   </div>
+  </div>
+ </section>
+
+ <section id="otherSection" hidden>
+  <div class="panel">
+   <h2 id="otherTitle"></h2>
+   <p class="muted" id="otherText"></p>
+   <p>این بخش در مرحله توسعه قرار دارد.</p>
+  </div>
+ </section>
+</main>
+</div>
+
+<footer>© 2026 NEXORA | Enterprise Management System</footer>
+
+<script>
+const sections={
+ companies:["مدیریت شرکت‌ها","ثبت، ویرایش و مدیریت شرکت‌ها و شعبه‌ها."],
+ employees:["مدیریت کارمندان","ثبت کارمندان، مشخصات، وظایف و اطلاعات کاری."],
+ departments:["مدیریت دپارتمان‌ها","ساخت و مدیریت بخش‌های مختلف شرکت."],
+ attendance:["حاضری و رخصتی","ثبت ورود، خروج، غیابت و درخواست‌های رخصتی."],
+ salary:["مدیریت معاشات","مدیریت معاش، اضافه‌کاری و پرداخت‌ها."],
+ documents:["مدیریت اسناد","ذخیره و مدیریت اسناد و مدارک شرکت."],
+ reports:["گزارش‌ها","مشاهده گزارش‌های اداری و مالی."],
+ users:["کاربران و صلاحیت‌ها","مدیریت حساب‌ها، نقش‌ها و دسترسی کاربران."],
+ settings:["تنظیمات سیستم","تنظیم زبان، اطلاعات و تنظیمات عمومی."]
+};
+
+function showSection(name,button){
+ const dash=document.getElementById("dashboard");
+ const other=document.getElementById("otherSection");
+ const title=document.getElementById("sectionTitle");
+ if(name==="dashboard"){
+  dash.hidden=false;
+  other.hidden=true;
+  title.textContent="داشبورد مدیر اصلی";
+ }else if(sections[name]){
+  dash.hidden=true;
+  other.hidden=false;
+  title.textContent=sections[name][0];
+  document.getElementById("otherTitle").textContent=sections[name][0];
+  document.getElementById("otherText").textContent=sections[name][1];
+ }
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+ document.getElementById("sidebar").classList.remove("open");
+}
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("open");
+}
+</script>
+</body>
+                                                        </html>
+
