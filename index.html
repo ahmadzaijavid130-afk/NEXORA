@@ -2,79 +2,173 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NEXORA | مدیریت شرکت‌ها</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Tahoma, Arial, sans-serif;
-      background: #f1f5f9;
-      color: #172554;
-    }
-    header {
-      background: #102a43;
-      color: white;
-      padding: 25px;
-      text-align: center;
-    }
-    nav {
-      background: white;
-      padding: 15px;
-      text-align: center;
-    }
-    nav a {
-      color: #102a43;
-      text-decoration: none;
-      margin: 10px;
-    }
-    main {
-      max-width: 1000px;
-      margin: 30px auto;
-      padding: 15px;
-    }
-    .welcome {
-      background: white;
-      padding: 25px;
-      border-radius: 12px;
-      text-align: center;
-    }
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
-      gap: 15px;
-      margin-top: 20px;
-    }
-    .card {
-      background: white;
-      padding: 25px;
-      border-radius: 12px;
-      text-align: center;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA | Login</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#101c35,#172d50);
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ color:#fff;
+}
+.login{
+ width:100%;
+ max-width:420px;
+ background:#fff;
+ color:#17243b;
+ padding:35px;
+ border-radius:20px;
+ box-shadow:0 15px 50px #0005;
+}
+.logo{
+ text-align:center;
+ font-size:32px;
+ font-weight:bold;
+ color:#1769aa;
+ letter-spacing:2px;
+}
+.subtitle{
+ text-align:center;
+ color:#64748b;
+ margin:10px 0 30px;
+}
+label{display:block;margin:16px 0 8px;font-weight:bold}
+input{
+ width:100%;
+ padding:14px;
+ border:1px solid #d5dce5;
+ border-radius:9px;
+ font-size:15px;
+ outline:none;
+}
+input:focus{border-color:#1769aa}
+.password{position:relative}
+.password button{
+ position:absolute;
+ left:8px;
+ top:8px;
+ border:0;
+ background:#edf3f8;
+ padding:7px;
+ border-radius:6px;
+ cursor:pointer;
+}
+.login-btn{
+ width:100%;
+ padding:15px;
+ margin-top:25px;
+ border:0;
+ border-radius:9px;
+ background:#1769aa;
+ color:white;
+ font-size:17px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.login-btn:hover{background:#105486}
+.bottom{
+ text-align:center;
+ margin-top:25px;
+ color:#8490a0;
+ font-size:12px;
+}
+.lang{
+ display:block;
+ margin:0 auto 20px;
+ background:#edf3f8;
+ border:0;
+ padding:8px 14px;
+ border-radius:7px;
+ cursor:pointer;
+}
+</style>
 </head>
 <body>
-  <header>
-    <h1>NEXORA</h1>
-    <p>سیستم جامع مدیریت شرکت‌ها و مؤسسات</p>
-  </header>
-  <nav>
-    <a href="#">خانه</a>
-    <a href="#">کارمندان</a>
-    <a href="#">دپارتمان‌ها</a>
-    <a href="#">گزارش‌ها</a>
-  </nav>
-  <main>
-    <section class="welcome">
-      <h2>به سیستم نکسورا خوش آمدید</h2>
-      <p>مدیریت هوشمند، سریع و آسان شرکت شما</p>
-    </section>
-    <section class="cards">
-      <div class="card">👨‍💼<h3>مدیریت کارمندان</h3></div>
-      <div class="card">🏢<h3>مدیریت شرکت‌ها</h3></div>
-      <div class="card">📅<h3>حاضری و رخصتی</h3></div>
-      <div class="card">📊<h3>گزارش‌ها</h3></div>
-    </section>
-  </main>
+
+<div class="login">
+ <button class="lang" onclick="changeLanguage()">English</button>
+
+ <div class="logo">NEXORA</div>
+ <div class="subtitle" id="subtitle">
+  سیستم جامع مدیریت شرکت‌ها و مؤسسات
+ </div>
+
+ <form id="loginForm">
+  <label id="emailLabel">ایمیل یا نام کاربری</label>
+  <input type="text" id="email"
+   placeholder="ایمیل یا نام کاربری خود را وارد کنید"
+   required>
+
+  <label id="passwordLabel">رمز عبور</label>
+  <div class="password">
+   <input type="password" id="password"
+    placeholder="رمز عبور خود را وارد کنید"
+    required>
+   <button type="button" onclick="togglePassword()"
+    id="showBtn">نمایش</button>
+  </div>
+
+  <button class="login-btn" type="submit"
+   id="loginBtn">ورود به سیستم</button>
+ </form>
+
+ <div class="bottom">
+  © 2026 NEXORA. All Rights Reserved.
+ </div>
+</div>
+
+<script>
+function togglePassword(){
+ const p=document.getElementById("password");
+ const b=document.getElementById("showBtn");
+ if(p.type==="password"){
+  p.type="text";
+  b.textContent="پنهان";
+ }else{
+  p.type="password";
+  b.textContent="نمایش";
+ }
+}
+
+let english=false;
+function changeLanguage(){
+ english=!english;
+ document.documentElement.lang=english?"en":"fa";
+ document.documentElement.dir=english?"ltr":"rtl";
+ document.querySelector(".lang").textContent=
+  english?"فارسی":"English";
+ document.getElementById("subtitle").textContent=
+  english?"Enterprise Management System":
+  "سیستم جامع مدیریت شرکت‌ها و مؤسسات";
+ document.getElementById("emailLabel").textContent=
+  english?"Email or Username":"ایمیل یا نام کاربری";
+ document.getElementById("passwordLabel").textContent=
+  english?"Password":"رمز عبور";
+ document.getElementById("email").placeholder=
+  english?"Enter your email or username":
+  "ایمیل یا نام کاربری خود را وارد کنید";
+ document.getElementById("password").placeholder=
+  english?"Enter your password":"رمز عبور خود را وارد کنید";
+ document.getElementById("loginBtn").textContent=
+  english?"Login":"ورود به سیستم";
+ document.getElementById("showBtn").textContent=
+  english?"Show":"نمایش";
+}
+
+document.getElementById("loginForm").addEventListener(
+ "submit",function(e){
+  e.preventDefault();
+  alert("صفحه ورود آماده است؛ اتصال به سیستم واقعی هنوز انجام نشده است.");
+ }
+);
+</script>
+
 </body>
 </html>
